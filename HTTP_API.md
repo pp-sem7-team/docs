@@ -53,11 +53,11 @@ API использует стандартные HTTP-коды ответа:
   - ветка закрыта (`closed`), добавить в неё изменение нельзя
   - ресурс не в подходящем статусе генерации: редактирование или повторная генерация при `pending`, редактирование при `failed`, генерация коммита или PR, пока анализ не в статусе `done`
   - генерация PR для ветки без изменений
-- 413 Payload Too Large - превышен максимальный размер diff
+- 413 Payload Too Large - превышен лимит размера тела запроса или поля `raw_diff`
 - 500 Internal Server Error - внутренняя ошибка сервера
 - 503 Service Unavailable - недоступны инфраструктурные зависимости
 
-Максимальный размер diff задаётся конфигурацией.
+Для запроса создания изменения максимальный размер `raw_diff` задаётся в байтах через переменную окружения. Рекомендуемое значение указано в [AI_SERVICE_FORMATS.md](./AI_SERVICE_FORMATS.md). Отдельный лимит на всё JSON-тело этого запроса составляет 1 МиБ (1 048 576 байт).
 
 ## Структуры данных
 
@@ -106,12 +106,12 @@ API использует стандартные HTTP-коды ответа:
 ```
 
 ### AnalysisResult
-`structured_changes` - JSON с результатом анализа. Равно `null`, пока `status` не станет `done`.
+При статусе `done` поле `structured_changes` содержит непустой массив пунктов анализа `StructuredChanges`, который определяется в [AI_SERVICE_FORMATS.md](./AI_SERVICE_FORMATS.md). При статусах `pending` и `failed` поле равно `null`.
 
 ```json
 {
     "id": "UUID",
-    "structured_changes": json | null,
+    "structured_changes": StructuredChanges | null,
     "status": "pending" | "done" | "failed",
     "created_at": "2026-01-01T12:00:00Z",
     "updated_at": "2026-01-01T12:00:00Z"
@@ -119,12 +119,12 @@ API использует стандартные HTTP-коды ответа:
 ```
 
 ### Commit
-Поля `type`, `scope` и `message` равны `null`, пока `status` не станет `done`. `scope` может остаться `null` и после генерации.
+При статусе `done` поле `type` принимает одно из значений `CommitType`, определённых в [AI_SERVICE_FORMATS.md](./AI_SERVICE_FORMATS.md), а `scope` может остаться `null`. При статусах `pending` и `failed` поля `type`, `scope` и `message` равны `null`.
 
 ```json
 {
     "id": "UUID",
-    "type": "feat" | "fix" | "refactor" | "perf" | "docs" | "test" | "style" | "chore" | null,
+    "type": CommitType | null,
     "scope": "string" | null,
     "message": "string" | null,
     "is_edited_by_user": false,
@@ -558,7 +558,7 @@ Commit
 ```json
 Authorization: Bearer access_token
 {
-    "type": "feat" | "fix" | "refactor" | "perf" | "docs" | "test" | "style" | "chore",
+    "type": CommitType,
     "scope": "string" | null,
     "message": "string"
 }
