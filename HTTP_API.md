@@ -53,6 +53,7 @@ API использует стандартные HTTP-коды ответа:
   - ветка закрыта (`closed`), добавить в неё изменение нельзя
   - ресурс не в подходящем статусе генерации: редактирование или повторная генерация при `pending`, редактирование при `failed`, генерация коммита или PR, пока анализ не в статусе `done`
   - генерация PR для ветки без изменений
+  - повторный анализ изменения, когда текущий анализ в статусе `pending` или `done`
 - 413 Payload Too Large - превышен лимит размера тела запроса или поля `raw_diff`
 - 500 Internal Server Error - внутренняя ошибка сервера
 - 503 Service Unavailable - недоступны инфраструктурные зависимости
@@ -175,7 +176,8 @@ API использует стандартные HTTP-коды ответа:
 
 [`POST   /branches/{branch_id}/changes`](#post-branchesbranch_idchanges)\
 [`GET    /branches/{branch_id}/changes`](#get-branchesbranch_idchanges)\
-[`GET    /changes/{change_id}`](#get-changeschange_id)
+[`GET    /changes/{change_id}`](#get-changeschange_id)\
+[`POST   /changes/{change_id}/analysis`](#post-changeschange_idanalysis)
 
 [`POST   /changes/{change_id}/commit`](#post-changeschange_idcommit)\
 [`PATCH  /changes/{change_id}/commit`](#patch-changeschange_idcommit)
@@ -530,6 +532,20 @@ Authorization: Bearer <access_token>
 #### Response
 ```json
 200 OK
+Change
+```
+
+### [POST /changes/{change_id}/analysis](#список-эндпоинтов)
+Повторный анализ изменения по сохранённому `raw_diff` при статусе `failed`. В случае успеха запускает генерацию сообщения коммита.
+
+#### Request
+```json
+Authorization: Bearer <access_token>
+```
+
+#### Response
+```json
+202 Accepted
 Change
 ```
 
