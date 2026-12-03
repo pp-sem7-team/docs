@@ -18,7 +18,7 @@ Content-Type запросов и ответов: `application/json`
 
 ### Авторизация
 
-JWT: пара `access_token` и `refresh_token`. Токен передаётся в заголовке `Authorization: Bearer access_token`.
+API выдаёт пару токенов. `access_token` - подписанный JWT, который клиент передаёт в заголовке `Authorization: Bearer <access_token>`. `refresh_token` - непрозрачная строка, которую клиент передаёт в теле запросов `POST /auth/refresh` и `POST /auth/logout`.
 
 Без токена доступны только эндпоинты `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout` и `/health*`.
 
@@ -274,7 +274,7 @@ API использует стандартные HTTP-коды ответа:
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 ```
 
 #### Response
@@ -288,7 +288,7 @@ User
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 {
     "current_password": "string",
     "new_password": "string"
@@ -309,7 +309,7 @@ Authorization: Bearer access_token
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 {
     "name": "string"
 }
@@ -326,7 +326,7 @@ Workspace
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 Query:
     offset (int, default: 0)
     limit  (int, default: 10, max: 100)
@@ -348,7 +348,7 @@ Query:
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 ```
 
 #### Response
@@ -362,7 +362,7 @@ Workspace
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 {
     "name": "string"
 }
@@ -379,7 +379,7 @@ Workspace
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 ```
 
 #### Response
@@ -396,7 +396,7 @@ Authorization: Bearer access_token
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 {
     "name": "feature/user-search"
 }
@@ -413,7 +413,7 @@ Branch
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 Query:
     offset (int, default: 0)
     limit  (int, default: 10, max: 100)
@@ -436,7 +436,7 @@ Query:
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 ```
 
 #### Response
@@ -450,7 +450,7 @@ Branch
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 {
     "name": "string",
     "status": "active" | "closed"
@@ -468,7 +468,7 @@ Branch
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 ```
 
 #### Response
@@ -485,7 +485,7 @@ Authorization: Bearer access_token
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 {
     "raw_diff": "string"
 }
@@ -502,7 +502,7 @@ Change
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 Query:
     offset (int, default: 0)
     limit  (int, default: 10, max: 100)
@@ -524,7 +524,7 @@ Query:
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 ```
 
 #### Response
@@ -542,7 +542,7 @@ Change
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 ```
 
 #### Response
@@ -556,7 +556,7 @@ Commit
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 {
     "type": CommitType,
     "scope": "string" | null,
@@ -579,7 +579,7 @@ Commit
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 ```
 
 #### Response
@@ -593,7 +593,7 @@ PullRequest
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 ```
 
 #### Response
@@ -607,7 +607,7 @@ PullRequest
 
 #### Request
 ```json
-Authorization: Bearer access_token
+Authorization: Bearer <access_token>
 {
     "title": "string",
     "description": "string"
